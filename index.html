@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Gráficas Pro - Demostración</title>
+    <link rel="stylesheet" href="css/jdgraficas-core.css">
+    <link rel="stylesheet" href="css/jdgraficas-themes.css">
+    <link rel="stylesheet" href="css/jdgraficas-animations.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            margin: 0;
+            background: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        header {
+            background: #2d2d2d;
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+        header .theme-selector {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+        header button {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        header button:hover {
+            background: #666;
+        }
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 280px;
+            background: #fff;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #333;
+            font-weight: 400;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        .chart-selector {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .config-panel {
+            background: #f9f9f9;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .config-panel label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .config-panel input, .config-panel select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn-primary {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-primary:hover {
+            background: #005a9e;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-container {
+            background: var(--bg-color, white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+            flex: 1;
+            min-height: 400px;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        .chart-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+        .footer-info {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header>
+        <h1>JD Gráficas Pro</h1>
+        <div class="theme-selector">
+            <button data-theme="light">Claro</button>
+            <button data-theme="dark">Oscuro</button>
+            <button data-theme="corporate">Corporativo</button>
+            <button data-theme="colorful">Colorful</button>
+        </div>
+    </header>
+    <div class="main">
+        <aside class="sidebar">
+            <h3>Selector de gráfica</h3>
+            <select id="chartType" class="chart-selector">
+                <option value="barras">Barras</option>
+                <option value="lineas">Líneas</option>
+                <option value="circular">Circular (Pie/Doughnut)</option>
+                <option value="scatter">Dispersión / Burbujas</option>
+                <!-- Se pueden añadir más -->
+            </select>
+            <div class="config-panel" id="configPanel">
+                <label>Título</label>
+                <input type="text" id="chartTitle" placeholder="Título de la gráfica" value="Ventas mensuales">
+                <label>Ancho (px)</label>
+                <input type="number" id="chartWidth" value="800" step="10">
+                <label>Alto (px)</label>
+                <input type="number" id="chartHeight" value="400" step="10">
+                <label>Orientación (Barras)</label>
+                <select id="barOrientation">
+                    <option value="vertical">Vertical</option>
+                    <option value="horizontal">Horizontal</option>
+                </select>
+                <label>Mostrar tooltip</label>
+                <input type="checkbox" id="showTooltip" checked>
+            </div>
+            <button class="btn-primary" id="renderBtn">Renderizar gráfica</button>
+        </aside>
+        <div class="content">
+            <div class="chart-container" id="chartContainer">
+                <div class="chart-wrapper" id="chartWrapper"></div>
+            </div>
+            <div class="footer-info">
+                <span>🔍 Pasa el cursor sobre los elementos para ver tooltip</span>
+                <span>🎨 Haz clic en los temas arriba para cambiar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/datasets-demo.js"></script>
+    <script src="js/core/JDUtils.js"></script>
+    <script src="js/core/JDEventEmitter.js"></script>
+    <script src="js/core/JDSVGRenderer.js"></script>
+    <script src="js/core/JDGraficaBase.js"></script>
+    <script src="js/components/JDTooltip.js"></script>
+    <script src="js/components/JDLeyenda.js"></script>
+    <script src="js/components/JDEjes.js"></script>
+    <script src="js/charts/JDBarras.js"></script>
+    <script src="js/charts/JDLineas.js"></script>
+    <script src="js/charts/JDCircular.js"></script>
+    <script src="js/charts/JDScatter.js"></script>
+    <script src="js/demo/showcase.js"></script>
+</body>
+</html>

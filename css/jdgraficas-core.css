@@ -1,0 +1,110 @@
+/* Estilos base para contenedores y SVG */
+.jd-grafica {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    user-select: none;
+}
+
+.jd-grafica svg {
+    display: block;
+    overflow: visible;
+}
+
+/* Líneas de grid y ejes */
+.jd-axis path, .jd-axis line {
+    stroke: var(--axis-color, #ccc);
+    stroke-width: 1;
+}
+.jd-axis .tick line {
+    stroke: var(--grid-color, #e0e0e0);
+    stroke-dasharray: 3,3;
+}
+.jd-axis text {
+    fill: var(--text-color, #333);
+    font-size: 11px;
+}
+
+/* Barras */
+.jd-bar {
+    transition: opacity 0.2s, filter 0.2s;
+    cursor: pointer;
+}
+.jd-bar:hover {
+    opacity: 0.8;
+    filter: brightness(1.1);
+}
+
+/* Líneas */
+.jd-line {
+    fill: none;
+    stroke-width: 2;
+    transition: stroke-width 0.2s;
+}
+.jd-line:hover {
+    stroke-width: 3;
+}
+
+/* Puntos de dispersión */
+.jd-dot {
+    transition: r 0.2s, fill-opacity 0.2s;
+    cursor: pointer;
+}
+.jd-dot:hover {
+    r: 6;
+    fill-opacity: 1;
+}
+
+/* Segmentos circulares */
+.jd-arc {
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+}
+.jd-arc:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+/* Leyenda */
+.jd-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 12px;
+    font-size: 12px;
+}
+.jd-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+.jd-legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+.jd-legend-item.disabled .jd-legend-color {
+    opacity: 0.3;
+}
+
+/* Tooltip (se posiciona con JS, solo estilos) */
+.jd-tooltip {
+    position: fixed;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: opacity 0.15s;
+    opacity: 0;
+}
+.jd-tooltip.visible {
+    opacity: 1;
+}

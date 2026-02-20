@@ -1,0 +1,59 @@
+:root {
+    --light-bg: #ffffff;
+    --light-text: #333333;
+    --light-axis: #cccccc;
+    --light-grid: #e0e0e0;
+    --light-primary: #007acc;
+    --light-secondary: #6c757d;
+    --light-accent: #ffb900;
+}
+
+[data-theme="light"] {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --axis-color: #cccccc;
+    --grid-color: #e0e0e0;
+    --primary-color: #007acc;
+    --secondary-color: #6c757d;
+    --accent-color: #ffb900;
+    --tooltip-bg: rgba(0,0,0,0.8);
+    --tooltip-text: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1e1e1e;
+    --text-color: #cccccc;
+    --axis-color: #555555;
+    --grid-color: #333333;
+    --primary-color: #007acc;
+    --secondary-color: #888888;
+    --accent-color: #ffb900;
+    --tooltip-bg: rgba(255,255,255,0.9);
+    --tooltip-text: #000000;
+}
+
+[data-theme="corporate"] {
+    --bg-color: #f3f2f1;
+    --text-color: #252525;
+    --axis-color: #a0a0a0;
+    --grid-color: #d0d0d0;
+    --primary-color: #01b8aa;
+    --secondary-color: #374649;
+    --accent-color: #fd625e;
+}
+
+[data-theme="colorful"] {
+    --bg-color: #ffffff;
+    --text-color: #2c3e50;
+    --axis-color: #bdc3c7;
+    --grid-color: #ecf0f1;
+    --primary-color: #3498db;
+    --secondary-color: #e74c3c;
+    --accent-color: #f1c40f;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
